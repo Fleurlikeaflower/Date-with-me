@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ไปเดตกันไหม? 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Prompt', sans-serif;
+    color: #7b4a76;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 30%, #ffffff 0 2px, transparent 3px),
+        linear-gradient(135deg, #fff7fc, #fce5f4 45%, #eee1ff);
+
+    background-size: 120px 120px, 170px 170px, 100% 100%;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255,255,255,.8),
+            transparent 45%
+        );
+
+    z-index: 0;
+}
+
+#app {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 22px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    width: min(720px, 94vw);
+    max-height: 92vh;
+    overflow: auto;
+
+    text-align: center;
+
+    padding: 42px 28px;
+
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 36px;
+
+    background: rgba(255,255,255,.62);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 70px rgba(171,112,180,.18);
+
+    animation: pop .55s ease;
+}
+
+@keyframes pop {
+
+    from {
+        opacity: 0;
+        transform: scale(.92) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+}
+
+/* =========================
+   TEXT
+========================= */
+
+h1,
+h2 {
+    font-family: 'Itim', cursive;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 72px);
+    margin: 8px 0;
+
+    color: #e75b9c;
+
+    text-shadow:
+        0 4px 18px #f7b5d6;
+}
+
+h2 {
+    font-size: clamp(32px, 7vw, 50px);
+
+    margin: 5px 0 12px;
+
+    color: #a76bc7;
+}
+
+p {
+    font-size: 18px;
+    margin: 8px 0 22px;
+}
+
+.small {
+    font-size: 14px;
+    color: #a984a8;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+
+    display: flex;
+
+    gap: 18px;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    margin-top: 28px;
+}
+
+button {
+
+    border: 0;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    padding: 14px 30px;
+
+    border-radius: 999px;
+
+    transition: .25s;
+
+    box-shadow:
+        0 8px 22px rgba(210,100,170,.18);
+}
+
+button:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+}
+
+.yes {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff82b8,
+            #e85c9f
+        );
+
+    color: white;
+}
+
+.no {
+
+    background:
+        linear-gradient(
+            135deg,
+            #cba8f3,
+            #ad7cda
+        );
+
+    color: white;
+}
+
+.yes.grow {
+
+    transform:
+        scale(var(--grow,1));
+}
+
+/* =========================
+   DATE
+========================= */
+
+.datebox {
+
+    font-size: 19px;
+
+    padding: 15px 18px;
+
+    border-radius: 18px;
+
+    border: 2px solid #f0b7d9;
+
+    background: #fff8fc;
+
+    color: #7b4a76;
+
+    outline: none;
+}
+
+input[type="date"] {
+
+    width: min(320px,90%);
+
+    font-family: inherit;
+}
+
+.error {
+
+    color: #e75b7f;
+
+    font-size: 15px;
+
+    min-height: 22px;
+}
+
+/* =========================
+   ACTIVITY OPTIONS
+========================= */
+
+.options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 13px;
+
+    margin: 25px auto;
+
+    max-width: 560px;
+}
+
+.opt {
+
+    position: relative;
+}
+
+.opt input {
+
+    position: absolute;
+
+    opacity: 0;
+}
+
+.opt label {
+
+    display: block;
+
+    padding: 17px 14px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.8);
+
+    border:
+        2px solid #f2d7e9;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+    font-size: 17px;
+}
+
+.opt input:checked + label {
+
+    border-color: #ef70ad;
+
+    background: #ffe8f3;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(239,112,173,.1);
+
+    transform:
+        translateY(-2px);
+}
+
+.next {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f17ab0,
+            #b986e6
+        );
+
+    color: white;
+
+    margin-top: 6px;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+
+    background:
+        rgba(255,255,255,.72);
+
+    border-radius: 25px;
+
+    padding: 20px;
+
+    margin: 18px auto;
+
+    max-width: 500px;
+
+    text-align: left;
+}
+
+.result div {
+
+    padding: 7px 0;
+
+    font-size: 17px;
+}
+
+.restart {
+
+    background: white;
+
+    color: #b06bbd;
+
+    border:
+        2px solid #ecccf0;
+
+    margin-top: 10px;
+}
+
+/* =========================
+   FLOATING DECORATION
+========================= */
+
+.float {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation:
+        float 8s linear infinite;
+
+    opacity: .85;
+}
+
+@keyframes float {
+
+    0% {
+
+        transform:
+            translateY(110vh)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    90% {
+        opacity: .9;
+    }
+
+    100% {
+
+        transform:
+            translateY(-15vh)
+            rotate(25deg);
+
+        opacity: 0;
+    }
+}
+
+.butterfly {
+    font-size: 34px;
+}
+
+.heart {
+    font-size: 27px;
+}
+
+.flower {
+    font-size: 30px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:560px) {
+
+    .card {
+        padding: 30px 18px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    button {
+        padding: 13px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="decor"></div>
+
+<div id="app"></div>
+
+<script>
+
+const app =
+    document.getElementById("app");
+
+let chosenDate = "";
+
+let choices = [];
+
+
+/* =========================
+   DECORATION
+========================= */
+
+function decorate() {
+
+    const items = [
+        "🦋",
+        "🦋",
+        "💗",
+        "💖",
+        "🌸",
+        "🌷",
+        "✨",
+        "💜",
+        "🤍"
+    ];
+
+    for (let i = 0; i < 22; i++) {
+
+        const el =
+            document.createElement("div");
+
+        el.className =
+            "float " +
+            (
+                i % 3 === 0
+                    ? "butterfly"
+                    : i % 3 === 1
+                    ? "heart"
+                    : "flower"
+            );
+
+        el.textContent =
+            items[
+                Math.floor(
+                    Math.random() *
+                    items.length
+                )
+            ];
+
+        el.style.left =
+            Math.random() * 100 + "vw";
+
+        el.style.animationDelay =
+            (-Math.random() * 8) + "s";
+
+        el.style.animationDuration =
+            (7 + Math.random() * 6) + "s";
+
+        el.style.fontSize =
+            (20 + Math.random() * 20) + "px";
+
+        document
+            .getElementById("decor")
+            .appendChild(el);
+    }
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+function home() {
+
+    app.innerHTML = `
+
+        <main class="card">
+
+            <div style="font-size:54px">
+                🌸 🦋 💗 🦋 🌸
+            </div>
+
+            <h1>
+                ไปเดตกันไหม ?
+            </h1>
+
+            <p>
+                มีอะไรบางอย่างอยากถามเธอ... 💕
+            </p>
+
+            <div class="buttons">
+
+                <button
+                    class="yes"
+                    id="yes">
+
+                    💗 YES
+
+                </button>
+
+                <button
+                    class="no"
+                    id="no">
+
+                    💜 NO
+
+                </button>
+
+            </div>
+
+            <p
+                class="small"
+                id="tease">
+            </p>
+
+        </main>
+    `;
+
+
+    let grow = 1;
+
+    let noCount = 0;
+
+
+    const yes =
+        document.getElementById("yes");
+
+    const no =
+        document.getElementById("no");
+
+    const tease =
+        document.getElementById("tease");
+
+
+    no.onclick = () => {
+
+        noCount++;
+
+        grow =
+            Math.min(
+                grow + .45,
+                3.8
+            );
+
+        yes.style.setProperty(
+            "--grow",
+            grow
+        );
+
+
+        const texts = [
+
+            "แน่ใจนะ? 🥺",
+
+            "คิดดี ๆ อีกทีน้า 💗",
+
+            "ลองกด YES ดูไหม 🦋",
+
+            "NO ไม่ค่อยมีผลนะ 😳",
+
+            "ปุ่ม YES ใหญ่ขึ้นแล้วนะ! 💕"
+
+        ];
+
+        tease.textContent =
+            texts[
+                Math.min(
+                    noCount - 1,
+                    texts.length - 1
+                )
+            ];
+    };
+
+
+    yes.onclick =
+        datePage;
+}
+
+
+/* =========================
+   DATE PAGE
+========================= */
+
+function datePage() {
+
+    app.innerHTML = `
+
+        <main class="card">
+
+            <div style="font-size:50px">
+                🌷 💕 🌸
+            </div>
+
+            <h2>
+                เลือกวันที่เราไปเดตกัน 💗
+            </h2>
+
+            <p>
+                อยากให้วันนี้เป็นวันพิเศษของเรานะ
+            </p>
+
+            <input
+                class="datebox"
+                type="date"
+                id="date"
+            >
+
+            <div
+                class="error"
+                id="err">
+            </div>
+
+            <br>
+
+            <button
+                class="next"
+                id="next">
+
+                ถัดไป 🦋
+
+            </button>
+
+        </main>
+    `;
+
+
+    document
+        .getElementById("next")
+        .onclick = () => {
+
+            chosenDate =
+                document
+                    .getElementById("date")
+                    .value;
+
+
+            if (!chosenDate) {
+
+                document
+                    .getElementById("err")
+                    .textContent =
+                    "เลือกวันที่ก่อนน้า 💕";
+
+                return;
+            }
+
+
+            activityPage();
+        };
+}
+
+
+/* =========================
+   ACTIVITIES
+========================= */
+
+const activities = [
+
+    ["🍽️", "ไปกินข้าว"],
+
+    ["🎬", "ไปดูหนัง"],
+
+    ["🦋", "ไปเดินเล่น"],
+
+    ["☕", "ไปนั่งชิล"],
+
+    ["🎨", "ทำกิจกรรมด้วยกัน"],
+
+    ["💕", "อื่น ๆ"]
+
+];
+
+
+function activityPage() {
+
+    app.innerHTML = `
+
+        <main class="card">
+
+            <div style="font-size:48px">
+                🦋 🌸 💜 🌸 🦋
+            </div>
+
+            <h2>
+                อยากเดตแบบไหนบ้าง?
+            </h2>
+
+            <p>
+                เลือกได้หลายข้อเลยนะ 💗
+            </p>
+
+            <div class="options">
+
+                ${activities.map((a,i) => `
+
+                    <div class="opt">
+
+                        <input
+                            type="checkbox"
+                            id="a${i}"
+                            value="${a[1]}"
+                        >
+
+                        <label
+                            for="a${i}">
+
+                            ${a[0]}
+                            ${a[1]}
+
+                        </label>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+
+            <div
+                class="error"
+                id="err">
+            </div>
+
+
+            <button
+                class="next"
+                id="finish">
+
+                ดูผลลัพธ์เลย ✨
+
+            </button>
+
+        </main>
+    `;
+
+
+    document
+        .getElementById("finish")
+        .onclick = () => {
+
+            choices =
+                activities
+                    .filter(
+                        (a,i) =>
+                            document
+                                .getElementById(
+                                    "a" + i
+                                )
+                                .checked
+                    )
+                    .map(
+                        a => a[1]
+                    );
+
+
+            if (!choices.length) {
+
+                document
+                    .getElementById("err")
+                    .textContent =
+                    "เลือกอย่างน้อย 1 อย่างน้า 💕";
+
+                return;
+            }
+
+
+            resultPage();
+        };
+}
+
+
+/* =========================
+   DATE FORMAT
+========================= */
+
+function thaiDate(date) {
+
+    return new Intl.DateTimeFormat(
+        "th-TH",
+        {
+            dateStyle: "full"
+        }
+    ).format(
+        new Date(
+            date + "T00:00:00"
+        )
+    );
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+function resultPage() {
+
+    app.innerHTML = `
+
+        <main class="card">
+
+            <div style="font-size:58px">
+                💗 🐰 🌸 🦋 💗
+            </div>
+
+            <h2>
+                เย้! เรามีเดตแล้วนะ 💕
+            </h2>
+
+            <p>
+                เตรียมตัวให้พร้อมเลยนะ ✨
+            </p>
+
+
+            <div class="result">
+
+                <div>
+
+                    📅 <b>วันที่</b>
+
+                    <br>
+
+                    ${thaiDate(chosenDate)}
+
+                </div>
+
+
+                <div>
+
+                    🌷 <b>เราจะไป...</b>
+
+                </div>
+
+
+                ${choices.map(x => `
+
+                    <div>
+                        💗 ${x}
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+
+            <p
+                style="
+                font-family:Itim;
+                font-size:25px;
+                color:#e568a4;
+                ">
+
+                ตื่นเต้นจังเลยยย 🥺💗
+
+            </p>
+
+
+            <button
+                class="restart"
+                id="restart">
+
+                เริ่มใหม่ 🔄
+
+            </button>
+
+
+            <div
+                class="small"
+                style="margin-top:15px">
+
+                Made with 💗 just for you
+
+            </div>
+
+        </main>
+    `;
+
+
+    document
+        .getElementById("restart")
+        .onclick = home;
+}
+
+
+/* =========================
+   START
+========================= */
+
+decorate();
+
+home();
+
+</script>
+
+</body>
+</html>
